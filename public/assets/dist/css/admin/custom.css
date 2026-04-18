@@ -1,0 +1,570 @@
+.curriculums_folder
+{
+	color: black;
+}
+
+.trending_video_col h4 {
+    color: #262626;
+    font-size: 18px;
+    font-family: 'Nanum Gothic', sans-serif;
+    font-weight: 800;
+    margin: 12px 0 6px;
+}
+
+.trending_video_col h4+span {
+    display: block;
+    font-family: 'Nanum Gothic', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.trending_video_col h4+span+p {
+    margin-bottom: 0;
+    color: #262626;
+    font-family: 'Nanum Gothic', sans-serif;
+    font-weight: 800;
+}
+
+.trending_video_wrapper {
+        width: 100% !important;
+    }
+table.assignments_table td .trending_video_wrapper {
+    width: 110px;
+    height: 65px;
+    position: relative;
+    background-color: #F1F9FF;
+}
+table.assignments_table td .trending_video_wrapper+.play_icon {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.play_icon img {
+    width: 65px;
+    height: auto;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.trending_video_wrapper {
+    width: 300px;
+    height: 250px;
+    position: relative;
+    background-color: #F1F9FF;
+}
+
+.trending_video_wrapper+.play_icon {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.video_heading
+{
+	margin-bottom: -2.5rem !important;
+}
+
+div.fixed 
+{
+  position: fixed;
+  width: 100%;
+  height: 12%;
+  bottom: 0px;
+  border: 3px solid white;
+  background: white;
+  box-shadow: 1px 1px 1px 1px grey;
+  display: none;
+  z-index: 1051;
+  left: 0px;
+} 
+
+#bottom-div
+{
+    /* position: absolute;
+    left: 5%; */
+    justify-content: center;
+    align-items: center;
+    margin-left: 206px;
+}
+#bottom-div li {
+    display: inline-block;
+    /*margin-right: 100px;*/
+    /*margin-left: 100px;*/
+    text-decoration: none;
+    top: 50%;
+    flex: 1;
+    text-align: center;
+}
+
+@media(max-width: 992px){
+
+  #bottom-div{
+    margin-left: 0;
+  }
+  #bottom-div li {
+      flex: 1;
+  }
+}
+@media(max-width: 600px){
+
+  #bottom-div li {
+      flex: 30%;
+  }
+}
+@media(max-width: 400px){
+
+  #bottom-div li {
+      flex: 50%;
+  }
+}
+#bottom-div li a {
+    
+    text-decoration: none;
+    font-weight: bold;
+}
+.layout-fixed .main-sidebar{
+    z-index: 1052 !important;
+}
+
+/* custom file upload input */
+
+.custom-file-input-one{
+position: relative;
+/*cursor: pointer;*/
+}
+.custom-file-input-one input{
+width: 100%;
+padding: 3px 8px;
+opacity: 0;
+cursor: pointer;
+}
+.custom-file-input-one input::-webkit-file-upload-button {
+visibility: hidden;
+}
+.custom-file-input-one::before {
+content: 'Upload File';
+display: inline-block;
+background: #17a2b8;
+border-radius: 3px;
+padding: 6px 8px;
+white-space: nowrap;
+-webkit-user-select: none;
+/*cursor: pointer;*/
+font-weight: 200;
+font-size: 17px;
+position: absolute;
+opacity: 1;
+width: 100%;
+color: #fff;
+text-align: center;
+}
+
+
+#overlay{   
+    position: fixed;
+    top:0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    width: 100%;
+    height:100%;
+    display: none;
+    background: rgba(0,0,0,0.6);
+}
+.cv-spinner {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px #ddd solid;
+  border-top: 4px #2e93e6 solid;
+  border-radius: 50%;
+  animation: sp-anime 0.8s infinite linear;
+}
+@keyframes sp-anime {
+  100% { 
+    transform: rotate(360deg); 
+  }
+}
+.is-hide{
+  display:none;
+}
+
+.info-box .info-box-icon {
+    
+min-height:90px;
+}
+
+.doc-file-name{
+  flex: 1;
+  word-break: break-all;
+  padding-right: 10px;
+}
+
+.questions_block .cke_contents {
+  max-height: 300px;
+  /*height: 100% !important;*/
+}
+
+.question-toggler{
+  flex: 1;
+}
+
+.question-toggler .custom-switch .custom-control-label::before {
+    left: -2.25rem;
+    width: 3rem;
+    border-radius: 1.5rem;
+    height: 25px;
+}
+
+.question-toggler .custom-switch .custom-control-label::after {
+    top: calc(.25rem + 3px);
+    left: calc(-2.25rem + 3px);
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 1.5rem;
+}
+
+.question-toggler .custom-switch .custom-control-input:checked~.custom-control-label::after {
+    transform: translateX(1.45rem);
+}
+
+div.fixed_move_to_folder 
+{
+  position: fixed;
+  width: 100%;
+  height: 12%;
+  bottom: 0px;
+  border: 3px solid white;
+  background: white;
+  box-shadow: 1px 1px 1px 1px grey;
+  display: none;
+  z-index: 1051;
+  left: 0px;
+} 
+
+#bottom-div-move-to-folder
+{
+    /* position: absolute;
+    left: 5%; */
+  justify-content: center;
+}
+#bottom-div-move-to-folder li {
+    display: inline-block;
+    margin-right: 100px;
+    margin-left: 100px;
+    text-decoration: none;
+    top: 50%;
+}
+#bottom-div-move-to-folder li a {
+    
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* ----------------------------subscription card----------------------------- */
+
+.subscription_plan .switches span:first-child::after {
+    top: 50%;
+    right: -7px;
+    width: 42px;
+    height: 18px;
+    transform: translateY(-50%);
+    background: url("../../img/off-toggal.svg");
+    background-size: 48px 18px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.subscription_plan .switches [type="checkbox"]:checked + label span:first-child::after {
+    width: 42px;
+    height: 18px;
+    left: -3px;
+    background-image: url("../../img/on-toggal.svg");
+    background-size: 100% 100%;
+}
+
+.subscription_plan {
+    background: linear-gradient(to bottom, #fff, #9ddbc33d, #fff)
+}
+
+.subscription_main_heading {
+    text-align: center;
+    text-transform: capitalize;
+    font-weight: bold;
+    font-size: 40px;
+    color: #7b7474;
+    padding: 10px 0px 10px;
+    margin-bottom: 50px;
+}
+
+.subscription_card {
+    border-radius: 20px;
+    box-shadow: 0 28px 61px -9px #b3f7dc inset;
+    transition: all 0.5s ease-in-out;
+}
+
+.subscription_card_shadow {
+    border-radius: 20px;
+    box-shadow: 0 0 28px -4px #aaaaaa38;
+    transition: all 0.5s ease-in-out;
+    cursor: pointer;
+}
+
+.subscription_card_shadow:hover {
+    transform: scale(1.018);
+    box-shadow: -1px 46px 53px -20px #aaaaaa38;
+}
+
+.subscription_card_shadow.active {
+    transform: scale(1.018);
+    box-shadow: -1px 46px 53px -20px #aaaaaa38;
+}
+
+.subscription_card_shadow.disabled {
+    transform: scale(1);
+    box-shadow: -1px 46px 53px -20px #aaaaaa38;
+}
+
+.subscription_card_shadow:hover .subscription_card {
+    box-shadow: 0 28px 61px -9px #22c284 inset;
+}
+
+.subscription_card_shadow.active .subscription_card {
+    box-shadow: 0 28px 61px -9px #22c284 inset;
+}
+
+.subscription_card_shadow.disabled .subscription_card {
+    box-shadow: 0 28px 61px -9px #d7d7d7 inset;
+}
+
+.subscription_card .subscription_card_header {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 0 4px 0 #b3f7dc;
+    background-color: #caf7f082;
+    text-align: center;
+    color: #22c284;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.subscription_card .subscription_card_body {
+    padding: 46px 42px 36px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+}
+
+.subscription_card .subscription_card_body .subscription_card_icon {
+    display: flex;
+    justify-content: center;
+}
+
+.subscription_card .subscription_card_body .subscription_card_icon img {
+    max-width: 100px;
+}
+
+.subscription_card .subscription_card_body .subscription_sub_text {
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 14px;
+    color: #7b7474;
+    padding: 10px 0px 10px;
+}
+
+.subscription_card .subscription_card_body .subscription_sup_text {
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 14px;
+    color: #7b7474;
+    padding: 10px 0px 10px;
+    line-height: .9;
+}
+
+.subscription_card .subscription_card_body .subscription_sup_text span:first-child {
+    font-size: 51px;
+}
+
+.subscription_card .subscription_card_body .subscription_card_button {
+    box-shadow: 0 0 4px 0 #b3f7dc;
+    background-color: #caf7f082;
+    text-align: center;
+    color: #22c284;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.subscription_card_shadow:hover .subscription_card_header {
+    background-color: #22c284;
+    color: #fff;
+}
+
+.subscription_card_shadow:hover .subscription_card_button {
+    background-color: #22c284;
+    color: #fff;
+}
+
+.subscription_card_shadow:hover .subscription_card_header {
+    background-color: #22c284;
+    color: #fff;
+}
+
+.subscription_card_shadow:hover .subscription_card_button {
+    background-color: #22c284;
+    color: #fff;
+}
+
+
+.subscription_card_shadow.active .subscription_card .subscription_card_header {
+    background-color: #22c284;
+    color: #fff;
+}
+
+.subscription_card_shadow.active .subscription_card .subscription_card_button {
+    background-color: #22c284;
+    color: #fff;
+}
+
+.subscription_card_shadow.active .subscription_card .subscription_card_header {
+    background-color: #22c284;
+    color: #fff;
+}
+
+.subscription_card_shadow.active .subscription_card .subscription_card_button {
+    background-color: #22c284;
+    color: #fff;
+}
+
+.subscription_card_shadow.disabled .subscription_card .subscription_card_header {
+    background-color: #d7d7d7;
+    box-shadow: 0 0 4px 0 #d7d7d7;
+    color: #7b7474;
+}
+
+.subscription_card_shadow.disabled .subscription_card .subscription_card_button {
+    background-color: #d7d7d7;
+    box-shadow: 0 0 4px 0 #d7d7d7;
+    color: #7b7474;
+}
+
+.subscription_card_shadow.disabled .subscription_card .subscription_card_header {
+    background-color: #d7d7d7;
+    color: #7b7474;
+}
+
+.subscription_card_shadow.disabled .subscription_card .subscription_card_button {
+    background-color: #d7d7d7;
+    color: #7b7474;
+}
+
+.subscription_admin_icon {
+    position: absolute;
+    top: 0px;
+    right: 17px;
+    display: flex;
+    align-items: center;
+}
+
+.subscription_admin_icon .switches {
+    overflow: hidden;
+}
+
+.subscription_edit {
+    height: 31px;
+    width: 37px;
+    margin-left: 9px;
+}
+
+
+.popup_markers {
+  width: min-content;
+  margin: 0 auto;
+  position: relative;
+  text-align: center;
+  z-index: 999;
+}
+.popup_markers:after {
+  content: "";
+  height: 100%;
+  width: 100%;
+  border-radius: 4px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-shadow: 0 1px 14px rgba(0,0,0,.2);
+}
+.popup_markers:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  box-shadow: 0 1px 10px rgba(0,0,0,.2);
+  background: #90E0C1;
+  position: absolute;
+  z-index: 998;
+}
+/*
+Different arrow positioning
+*/
+.popup_markers.arrow-top:before {
+  left: calc(50% - 5px);
+  top: -4px;
+}
+.popup_markers.arrow-right:before {
+  top: calc(50% - 10px);
+  right: -8px;
+}
+.popup_markers.arrow-bottom:before {
+  left: calc(50% - 10px);
+  bottom: -8px;
+}
+.popup_markers.arrow-left:before {
+  top: calc(50% - 10px);
+  left: -8px;
+}
+
+ 
+
+/* 
+Popup wrapper
+This is where we add the white background and padding of the content within the popup
+*/
+.popup_markers-wrapper {
+  width: 100%;
+  padding: 4px 2px;
+  border-radius: 4px;
+  background: #90E0C1;
+  position: relative;
+  z-index: 998;
+  font-size: 10px;  
+  font-weight: bold;
+  color: #fff;
+}
+
+.timedQuestion_admin_markers
+{
+  width: 30px;
+  height: 20px;
+  display: block;
+  position: absolute;
+  top: 10px;
+  left: 0;
+}

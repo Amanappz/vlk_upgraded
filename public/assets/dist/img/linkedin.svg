@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="linkedin" transform="translate(0.333 0.334)">
+    <circle id="Ellipse_10" data-name="Ellipse 10" cx="20" cy="20" r="20" transform="translate(-0.333 -0.334)" fill="#22c284"/>
+    <g id="Group_29" data-name="Group 29" transform="translate(9.469 8.386)">
+      <path id="Path_227" data-name="Path 227" d="M49.034,36.837V44.96H44.325V37.382c0-1.9-.68-3.2-2.385-3.2A2.576,2.576,0,0,0,39.525,35.9a3.223,3.223,0,0,0-.156,1.148v7.91H34.659s.063-12.835,0-14.163h4.71V32.8c-.009.016-.023.031-.031.046h.031V32.8a4.676,4.676,0,0,1,4.244-2.34c3.1,0,5.421,2.024,5.421,6.374Zm-19.3-12.868a2.454,2.454,0,1,0-.062,4.895H29.7a2.455,2.455,0,1,0,.031-4.895ZM27.348,44.96h4.708V30.8H27.348Z" transform="translate(-27.068 -23.969)" fill="#f1f2f2"/>
+    </g>
+  </g>
+</svg>

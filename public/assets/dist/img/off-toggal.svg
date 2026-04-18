@@ -1,0 +1,5 @@
+<svg id="off-toggal" xmlns="http://www.w3.org/2000/svg" width="35" height="18" viewBox="0 0 35 18">
+  <rect id="Rectangle_727" data-name="Rectangle 727" width="35" height="18" rx="9" fill="#aeaeae"/>
+  <circle id="Ellipse_21" data-name="Ellipse 21" cx="6" cy="6" r="6" transform="translate(3 3)" fill="#fff"/>
+  <text id="off" transform="translate(23 11)" fill="#fff" font-size="6" font-family="NanumGothicBold, NanumGothic"><tspan x="-5.379" y="0">OFF</tspan></text>
+</svg>
