@@ -65,10 +65,10 @@ $video_duration = convertCurriculumYoutubeVideoDuration($video_detail->items[0]-
 
                                     <div class="col-lg-3 col-md-3 col-sm-4 col-7  mb-3 align-items-center d-flex">
                                         <button class="player__button toggle btn" id="play">
-                                            <img src="{{ asset('assets/dist/img/Buttons-vid-Play.svg') }}">
+                                            <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-vid-Play.svg') }}">
                                         </button>
                                         <button class="player__button toggle btn" id="pause" style="display:none">
-                                            <img src="{{ asset('assets/dist/img/Buttons-Pause.svg') }}" >
+                                            <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-Pause.svg') }}" >
                                         </button>
                                         <span id="" class="vd_duration">{{$video_duration}}</span>
 

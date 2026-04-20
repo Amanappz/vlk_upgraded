@@ -506,7 +506,7 @@ function renderMyClasses(techer_id)
 
 function renderTabContent(class_id,tab_type)
 {
-    $("#tab-content-div").html('<img src="{{url('/assets/dist/img/loader_2.gif')}}" style="left:0px;top: 0px;width: 13%;height: 13%;right: 0px;margin-left: 35%;" />');
+    $("#tab-content-div").html('<img loading="lazy" src="{{url('/assets/dist/img/loader_2.gif')}}" style="left:0px;top: 0px;width: 13%;height: 13%;right: 0px;margin-left: 35%;" />');
     return $.ajax({
     headers: {
     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

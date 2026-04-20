@@ -722,7 +722,7 @@ $(document).on('click','.add_member',function()
           keyboard: false},'toggle');
           $('input[type="file"]').removeAttr('required');
             var image_url = "{{ url('/') }}"+"/assets/dist/img/"+data.data.image;
-            var html = "<div class='position-relative mb-4'><img src="+image_url+" width='105' height='120' class='mr-3 img_"+data.data.id+" edit-review-img'></div>";
+            var html = "<div class='position-relative mb-4'><img loading="lazy" src="+image_url+" width='105' height='120' class='mr-3 img_"+data.data.id+" edit-review-img'></div>";
             $('#image-div').append(html);
         }  
       },

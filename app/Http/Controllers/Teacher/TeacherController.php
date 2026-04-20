@@ -59,6 +59,12 @@ class TeacherController extends Controller
     {
         if ($slug == 'dashboard') {
             $video_lists = $this->videoLists('Cell Wall', null);
+            // Preload my_contents + question counts in 2 queries to kill N+1 on the dashboard view.
+            $videoIds = [];
+            foreach ($video_lists['videos_lists'] as $v) {
+                if (isset($v->items[0]->id)) $videoIds[] = $v->items[0]->id;
+            }
+            preloadVideoMeta($videoIds);
             return view('teacher.dashboard', compact('video_lists'));
         } elseif ($slug == 'curriculum') {
             $folders = Folder::where(['teacher_id' => Auth::user()->id, 'parent_folder_id' => 1])->get()->toArray();
@@ -214,45 +220,72 @@ class TeacherController extends Controller
     /**
      * YouTube video search
      */
+    /**
+     * YouTube search — uses batched videos endpoint (1 HTTP call instead of N+1)
+     * and caches results for 1 hour.
+     */
     private function videoLists($keywords, $next_page_token)
     {
-        $part1 = 'snippet';
-        $part2 = 'snippet,contentDetails,statistics';
-        $country = 'US';
-        $apiKey = config('services.youtube.api_key');
-        $maxResults = 20;
-        $videoDuration = 'any';
-        $type = 'video';
+        $cacheKey = 'yt_search_'.md5($keywords.'|'.$next_page_token);
+        return Cache::remember($cacheKey, now()->addHour(), function () use ($keywords, $next_page_token) {
+            $apiKey = config('services.youtube.api_key');
+            $searchUrl = "https://www.googleapis.com/youtube/v3/search?part=snippet&videoDuration=any&maxResults=20&regionCode=US&type=video&key=$apiKey&q=".urlencode($keywords)."&pageToken=$next_page_token";
 
-        $video_search_url = "https://www.googleapis.com/youtube/v3/search?part=$part1&videoDuration=$videoDuration&maxResults=$maxResults&regionCode=$country&type=$type&key=$apiKey&q=$keywords&pageToken=$next_page_token";
-        $response = Http::get($video_search_url);
-        $search_videos = json_decode($response);
-
-        $video_info_array = [];
-        if (isset($search_videos->items)) {
-            foreach ($search_videos->items as $key => $value) {
-                $video_id = $value->id->videoId;
-                $video_info_array[] = $this->singleVideo($video_id);
+            try {
+                $resp = Http::timeout(10)->get($searchUrl);
+                $search = json_decode($resp->body());
+            } catch (\Throwable $e) {
+                return ['videos_lists' => [], 'next_page_token' => ''];
             }
-        }
 
-        return [
-            'videos_lists' => $video_info_array,
-            'next_page_token' => $search_videos->nextPageToken ?? '',
-        ];
+            $videoIds = [];
+            if (isset($search->items)) {
+                foreach ($search->items as $item) {
+                    if (isset($item->id->videoId)) $videoIds[] = $item->id->videoId;
+                }
+            }
+
+            // Batch lookup — single HTTP call for up to 50 video IDs
+            $videoInfoArray = [];
+            if (! empty($videoIds)) {
+                $idsCsv = implode(',', $videoIds);
+                $batchUrl = "https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=$idsCsv&key=$apiKey";
+                try {
+                    $batchResp = Http::timeout(10)->get($batchUrl);
+                    $batch = json_decode($batchResp->body());
+                    if (isset($batch->items)) {
+                        // Wrap each item to mimic the legacy per-video response shape (->items[0])
+                        foreach ($batch->items as $item) {
+                            $videoInfoArray[] = (object) ['items' => [$item]];
+                        }
+                    }
+                } catch (\Throwable $e) {
+                    // fall through with empty
+                }
+            }
+
+            return [
+                'videos_lists' => $videoInfoArray,
+                'next_page_token' => $search->nextPageToken ?? '',
+            ];
+        });
     }
 
     /**
-     * Get single video details from YouTube API
+     * Get single video details from YouTube API — cached 6 hours.
      */
     private function singleVideo($video_id)
     {
-        $apiKey = config('services.youtube.api_key');
-        $part = 'snippet,contentDetails,statistics';
-        $video_info_url = "https://www.googleapis.com/youtube/v3/videos?part=$part&id=$video_id&key=$apiKey";
-        $response = Http::get($video_info_url);
-        $video_detail = json_decode($response);
-        return $video_detail;
+        return Cache::remember("yt.single.$video_id", now()->addHours(6), function () use ($video_id) {
+            $apiKey = config('services.youtube.api_key');
+            $url = "https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=$video_id&key=$apiKey";
+            try {
+                $resp = Http::timeout(10)->get($url);
+                return json_decode($resp->body());
+            } catch (\Throwable $e) {
+                return (object) ['items' => []];
+            }
+        });
     }
 
     /**
@@ -2048,5 +2081,60 @@ class TeacherController extends Controller
             $tab_content_view = view("teacher.partials.class-tab-content", compact('content_array', 'video_detail_array', 'tab_type'))->render();
             return $tab_content_view;
         }
+    }
+
+    /**
+     * Update teacher profile basic info + optional avatar.
+     */
+    public function editProfile(Request $request)
+    {
+        $request->validate([
+            'first_name' => 'required|string|max:80',
+            'last_name'  => 'required|string|max:80',
+            'profile_image' => 'nullable|image|max:4096',
+        ]);
+
+        $user = User::find(Auth::id());
+        $user->first_name = $request->first_name;
+        $user->last_name  = $request->last_name;
+
+        if ($request->hasFile('profile_image')) {
+            $f = $request->file('profile_image');
+            $name = time().'_'.preg_replace('/[^A-Za-z0-9_.-]/', '', $f->getClientOriginalName());
+            $f->move(public_path('profile-images'), $name);
+            $user->profile_image = $name;
+        }
+        $user->save();
+
+        return back()->with('success', 'Profile updated successfully.');
+    }
+
+    public function editGradesSubjects(Request $request)
+    {
+        TeacherGradeSubject::where('teacher_id', Auth::id())->delete();
+
+        $grades = $request->input('grades', []);
+        $subjects = $request->input('subjects', []);
+
+        foreach ($grades as $g) {
+            foreach ($subjects as $s) {
+                TeacherGradeSubject::create([
+                    'teacher_id' => Auth::id(),
+                    'grade_id'   => $g,
+                    'subject_id' => $s,
+                ]);
+            }
+        }
+
+        return back()->with('success', 'Grades & subjects updated.');
+    }
+
+    public function changeSchool(Request $request)
+    {
+        $request->validate(['school_id' => 'required|integer']);
+        $user = User::find(Auth::id());
+        $user->school_id = $request->school_id;
+        $user->save();
+        return back()->with('success', 'School updated.');
     }
 }

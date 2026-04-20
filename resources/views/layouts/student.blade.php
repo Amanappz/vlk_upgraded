@@ -10,7 +10,7 @@
 
 <div class="w-full overflow-x-hidden">
     {{-- Fixed-top Navbar (matches old master.blade.php + student navbar exactly) --}}
-    @if(!request()->is('*watch*') && !request()->is('*live-mode*') && !request()->is('*live-assignment*'))
+    @if(!request()->is('student/assignment/*') && !request()->is('student/live/*') && !request()->is('*watch*') && !request()->is('*live-mode*') && !request()->is('*live-assignment*'))
     <div class="fixed top-0 left-0 right-0 z-50 bg-white" style="padding-bottom: 7px;">
         <div class="container mx-auto px-[15px]">
             <div class="flex flex-wrap">
@@ -19,9 +19,9 @@
                         {{-- Brand Logo --}}
                         <a class="flex-shrink-0" href="{{ url('student/home') }}">
                             @if(isset($logo_setting) && $logo_setting->image)
-                                <img src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}" class="w-[120px] max-[575px]:w-[100px] max-[1200px]:w-[100px] min-[1201px]:w-[120px]">
+                                <img loading="lazy" src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}" class="w-[120px] max-[575px]:w-[100px] max-[1200px]:w-[100px] min-[1201px]:w-[120px]">
                             @else
-                                <img src="{{ asset('assets/dist/img/logo.svg') }}" class="w-[120px] max-[575px]:w-[100px] max-[1200px]:w-[100px] min-[1201px]:w-[120px]">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/logo.svg') }}" class="w-[120px] max-[575px]:w-[100px] max-[1200px]:w-[100px] min-[1201px]:w-[120px]">
                             @endif
                         </a>
 
@@ -45,9 +45,9 @@
                             <div class="hidden lg:block w-[80px]">
                                 <div class="w-[80px] h-[80px] overflow-hidden rounded-full border-[4px] border-white p-0 mt-[10px]" style="box-shadow: 0px 0px 9px 0px #a9a0a0; -webkit-box-shadow: 0px 0px 9px 0px #a9a0a0;">
                                     @if(Auth::User()->profile_image)
-                                        <img src="{{ asset('profile-images') }}/{{ Auth::User()->profile_image }}" class="w-full h-full overflow-hidden rounded-full p-0">
+                                        <img loading="lazy" src="{{ asset('profile-images') }}/{{ Auth::User()->profile_image }}" class="w-full h-full overflow-hidden rounded-full p-0">
                                     @else
-                                        <img src="{{ asset('assets/dist/img/profile-pic-avatar.png') }}" class="w-full h-full overflow-hidden rounded-full p-0">
+                                        <img loading="lazy" src="{{ asset('assets/dist/img/profile-pic-avatar.png') }}" class="w-full h-full overflow-hidden rounded-full p-0">
                                     @endif
                                 </div>
                             </div>
@@ -67,7 +67,7 @@
     </div>
 
     {{-- Footer (matches old footer.blade.php exactly) --}}
-    @if(!request()->is('*watch*') && !request()->is('*live-mode*') && !request()->is('*live-assignment*'))
+    @if(!request()->is('student/assignment/*') && !request()->is('student/live/*') && !request()->is('*watch*') && !request()->is('*live-mode*') && !request()->is('*live-assignment*'))
     <footer>
         {{-- Upper Footer: bg #D2D2D2, py-5 (3rem) --}}
         <section class="bg-[#D2D2D2] py-[3rem]">
@@ -78,9 +78,9 @@
                         <div>
                             <a href="{{ url('student/home') }}">
                                 @if(isset($logo_setting) && $logo_setting->image)
-                                    <img src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}">
                                 @else
-                                    <img src="{{ asset('assets/dist/img/logo.svg') }}">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/logo.svg') }}">
                                 @endif
                             </a>
                             @if(isset($footer_setting))
@@ -115,16 +115,16 @@
                             <span class="block h-[1px] w-[124px] bg-[#262626] mb-[15px]"></span>
                             <div class="flex items-center mt-[1.5rem]">
                                 <a href="https://www.facebook.com/VisualLearningKids" target="_blank" class="w-[34px] h-[34px] transition duration-200">
-                                    <img src="{{ asset('assets/dist/img/facebook.svg') }}" class="w-full h-full">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/facebook.svg') }}" class="w-full h-full">
                                 </a>
                                 <a href="https://www.instagram.com/kidsvisuallearning/" target="_blank" class="w-[34px] h-[34px] ml-[0.5rem] transition duration-200">
-                                    <img src="{{ asset('assets/dist/img/instagram.svg') }}" class="w-full h-full">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/instagram.svg') }}" class="w-full h-full">
                                 </a>
                                 <a href="https://www.linkedin.com/in/arles-carballo-a18775210/" target="_blank" class="w-[34px] h-[34px] ml-[0.5rem] transition duration-200">
-                                    <img src="{{ asset('assets/dist/img/linkedin.svg') }}" class="w-full h-full">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/linkedin.svg') }}" class="w-full h-full">
                                 </a>
                                 <a href="https://twitter.com/KidsVisual" target="_blank" class="w-[34px] h-[34px] ml-[0.5rem] transition duration-200">
-                                    <img src="{{ asset('assets/dist/img/twitter.svg') }}" class="w-full h-full">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/twitter.svg') }}" class="w-full h-full">
                                 </a>
                             </div>
                             <p class="mb-0 mt-[1rem] text-[#262626] font-['Nanum_Gothic',sans-serif] font-[600]">

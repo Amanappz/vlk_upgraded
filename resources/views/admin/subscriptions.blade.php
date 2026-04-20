@@ -54,16 +54,16 @@
                                     </div>
                                 </div>
                                 <div class="subscription_edit">
-                                  <img src="{{asset('assets/dist/img/admin/edit.png')}}" class="img-fluid edit_plan" alt="" data-toggle="modal" data-target="#edit-subscription-plan-modal" data-id="{{$plan['id']}}" data-plan-name="{{$plan['name']}}" data-plan-price="{{$plan['price']}}">
+                                  <img loading="lazy" src="{{asset('assets/dist/img/admin/edit.png')}}" class="img-fluid edit_plan" alt="" data-toggle="modal" data-target="#edit-subscription-plan-modal" data-id="{{$plan['id']}}" data-plan-name="{{$plan['name']}}" data-plan-price="{{$plan['price']}}">
                                 </div>
                             </div>
                             @if($plan['plan_type'] == 'monthly')
                             <div class="subscription_card_icon">
-                                <img src="{{asset('assets/dist/img/admin/rocket.png')}}" class="img-fluid" />
+                                <img loading="lazy" src="{{asset('assets/dist/img/admin/rocket.png')}}" class="img-fluid" />
                             </div>
                             @else
                              <div class="subscription_card_icon">
-                                <img src="{{asset('assets/dist/img/admin/diamond.png')}}" class="img-fluid" />
+                                <img loading="lazy" src="{{asset('assets/dist/img/admin/diamond.png')}}" class="img-fluid" />
                             </div>
                             @endif
                             <div class="subscription_sub_text">from</div>

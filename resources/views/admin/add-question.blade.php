@@ -66,10 +66,10 @@ else
                                 <div class="player__controls row align-items-center py-3 mx-0 no-gutters">
                                     <div class="col-lg-1 col-md-2 col-sm-1 col-2 order-1 pr-1">
                                         <button class="player__button toggle btn" id="play">
-                                            <img src="{{ asset('assets/dist/img/Buttons-vid-Play.svg') }}">
+                                            <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-vid-Play.svg') }}">
                                         </button>
                                         <button class="player__button toggle btn" id="pause" style="display:none">
-                                            <img src="{{ asset('assets/dist/img/Buttons-Pause.svg') }}" >
+                                            <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-Pause.svg') }}" >
                                         </button>
                                     </div>
                                     <div class="col-lg-9 col-md-8 col-sm-8 col-7 order-2 order-sm-2 pr-2 pl-sm-4 pl-md-0">
@@ -148,8 +148,8 @@ else
                                         </label>
                                     </legend>
                                     <legend class="custom_legend custom_legend_right">
-                                        <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios1">
-                                        <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios1">
+                                        <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios1">
+                                        <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios1">
                                     </legend>
 
                                     <textarea class="custom_textarea" rows="1"
@@ -166,8 +166,8 @@ else
                                         </label>
                                     </legend>
                                     <legend class="custom_legend custom_legend_right">
-                                        <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios2">
-                                        <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios2">
+                                        <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios2">
+                                        <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios2">
                                     </legend>
 
                                     <textarea class="custom_textarea" rows="1"
@@ -184,8 +184,8 @@ else
                                         </label>
                                     </legend>
                                     <legend class="custom_legend custom_legend_right">
-                                        <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios3">
-                                        <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios3">
+                                        <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios3">
+                                        <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios3">
                                     </legend>
 
                                     <textarea class="custom_textarea" rows="1"
@@ -202,8 +202,8 @@ else
                                         </label>
                                     </legend>
                                     <legend class="custom_legend custom_legend_right">
-                                        <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios4">
-                                        <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios4">
+                                        <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios4">
+                                        <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios4">
                                     </legend>
 
                                     <textarea class="custom_textarea" rows="1"
@@ -436,7 +436,7 @@ var mathElements = [
                     }
                     var answer_number = key+1;
                   
-                    $("#add-answer-div").append('<input type="hidden" name="answers_id_array[]" value='+value.id+'><div class="answer-check answer-check-radio pl-0 custom-control custom-radio" id="dymanic_answer'+answer_number+'"><fieldset class="custom_fielset"><legend class="custom_legend"><input class="custom-control-input" type="checkbox" name="answerRadios"  '+radio_button_status+' id="answerRadios'+answer_number+'" value="'+answer_number+'" required="" data-parsley-errors-container="#radio-button-error" data-parsley-required-message="Please select at least one right answer."><label class="custom-control-label" for="answerRadios'+answer_number+'">Answer '+answer_number+'</label></legend><legend class="custom_legend custom_legend_right"><img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect '+incorrect_icon_class+' incorrect-icon" id="incorrect-answer-answerRadios'+answer_number+'"><img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct '+correct_icon_class+' correct-icon" id="correct-answer-answerRadios'+answer_number+'"></legend><textarea class="custom_textarea" rows="1" placeholder="Type your text here..." name="answers[]" required  data-parsley-trigger="focusout" data-parsley-required-message="This field is required" id="ckeditor-answer'+answer_number+'" value="'+value.answer+'">'+value.answer+'</textarea></fieldset></div>');
+                    $("#add-answer-div").append('<input type="hidden" name="answers_id_array[]" value='+value.id+'><div class="answer-check answer-check-radio pl-0 custom-control custom-radio" id="dymanic_answer'+answer_number+'"><fieldset class="custom_fielset"><legend class="custom_legend"><input class="custom-control-input" type="checkbox" name="answerRadios"  '+radio_button_status+' id="answerRadios'+answer_number+'" value="'+answer_number+'" required="" data-parsley-errors-container="#radio-button-error" data-parsley-required-message="Please select at least one right answer."><label class="custom-control-label" for="answerRadios'+answer_number+'">Answer '+answer_number+'</label></legend><legend class="custom_legend custom_legend_right"><img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect '+incorrect_icon_class+' incorrect-icon" id="incorrect-answer-answerRadios'+answer_number+'"><img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct '+correct_icon_class+' correct-icon" id="correct-answer-answerRadios'+answer_number+'"></legend><textarea class="custom_textarea" rows="1" placeholder="Type your text here..." name="answers[]" required  data-parsley-trigger="focusout" data-parsley-required-message="This field is required" id="ckeditor-answer'+answer_number+'" value="'+value.answer+'">'+value.answer+'</textarea></fieldset></div>');
                     if(count_answer_loop == data.question.answer.length)
                     {
                         $('#add-answer-div').append('<div id="add-more-answer-div"></div><span id="add-more-answer" class="add_another_text">+ Add more</span><span class="remove_another_text" >Remove</span>');
@@ -621,8 +621,8 @@ var mathElements = [
                       <label class="custom-control-label" for="answerRadios-${moduleId}-${answerNum}">Answer ${answerNum}</label>
                     </legend>
                     <legend class="custom_legend custom_legend_right">
-                      <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect ${incorrectClass} incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-${answerNum}">
-                      <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct ${correctClass} correct-icon" id="correct-answer-answerRadios-${moduleId}-${answerNum}">
+                      <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect ${incorrectClass} incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-${answerNum}">
+                      <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct ${correctClass} correct-icon" id="correct-answer-answerRadios-${moduleId}-${answerNum}">
                     </legend>
                     <textarea class="custom_textarea" rows="1" placeholder="Type your text here..."
                       name="answers-${moduleId}[]" id="ckeditor-answer-${moduleId}-${answerNum}" required
@@ -807,8 +807,8 @@ var mathElements = [
                   <label class="custom-control-label" for="answerRadios-${moduleId}-1">Answer 1</label>
                 </legend>
                 <legend class="custom_legend custom_legend_right">
-                  <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-1">
-                  <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-1">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-1">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-1">
                 </legend>
                 <textarea class="custom_textarea" rows="1" placeholder="Type your text here..."
                   name="answers-${moduleId}[]" id="ckeditor-answer-${moduleId}-1" required
@@ -824,8 +824,8 @@ var mathElements = [
                   <label class="custom-control-label" for="answerRadios-${moduleId}-2">Answer 2</label>
                 </legend>
                 <legend class="custom_legend custom_legend_right">
-                  <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-2">
-                  <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-2">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-2">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-2">
                 </legend>
                 <textarea class="custom_textarea" rows="1" placeholder="Type your text here..."
                   name="answers-${moduleId}[]" id="ckeditor-answer-${moduleId}-2" required
@@ -841,8 +841,8 @@ var mathElements = [
                   <label class="custom-control-label" for="answerRadios-${moduleId}-3">Answer 3</label>
                 </legend>
                 <legend class="custom_legend custom_legend_right">
-                  <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-3">
-                  <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-3">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-3">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-3">
                 </legend>
                 <textarea class="custom_textarea" rows="1" placeholder="Type your text here..."
                   name="answers-${moduleId}[]" id="ckeditor-answer-${moduleId}-3" required
@@ -858,8 +858,8 @@ var mathElements = [
                   <label class="custom-control-label" for="answerRadios-${moduleId}-4">Answer 4</label>
                 </legend>
                 <legend class="custom_legend custom_legend_right">
-                  <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-4">
-                  <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-4">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-4">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-4">
                 </legend>
                 <textarea class="custom_textarea" rows="1" placeholder="Type your text here..."
                   name="answers-${moduleId}[]" id="ckeditor-answer-${moduleId}-4" required
@@ -987,8 +987,8 @@ var mathElements = [
                   <label class="custom-control-label" for="answerRadios-${moduleId}-1">Answer 1</label>
                 </legend>
                 <legend class="custom_legend custom_legend_right">
-                  <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-1">
-                  <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-1">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-1">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-1">
                 </legend>
                 <textarea class="custom_textarea" rows="1" placeholder="Type your text here..."
                   name="answers-${moduleId}[]" id="ckeditor-answer-${moduleId}-1" required
@@ -1004,8 +1004,8 @@ var mathElements = [
                   <label class="custom-control-label" for="answerRadios-${moduleId}-2">Answer 2</label>
                 </legend>
                 <legend class="custom_legend custom_legend_right">
-                  <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-2">
-                  <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-2">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-2">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-2">
                 </legend>
                 <textarea class="custom_textarea" rows="1" placeholder="Type your text here..."
                   name="answers-${moduleId}[]" id="ckeditor-answer-${moduleId}-2" required
@@ -1021,8 +1021,8 @@ var mathElements = [
                   <label class="custom-control-label" for="answerRadios-${moduleId}-3">Answer 3</label>
                 </legend>
                 <legend class="custom_legend custom_legend_right">
-                  <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-3">
-                  <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-3">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-3">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-3">
                 </legend>
                 <textarea class="custom_textarea" rows="1" placeholder="Type your text here..."
                   name="answers-${moduleId}[]" id="ckeditor-answer-${moduleId}-3" required
@@ -1038,8 +1038,8 @@ var mathElements = [
                   <label class="custom-control-label" for="answerRadios-${moduleId}-4">Answer 4</label>
                 </legend>
                 <legend class="custom_legend custom_legend_right">
-                  <img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-4">
-                  <img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-4">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios-${moduleId}-4">
+                  <img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios-${moduleId}-4">
                 </legend>
                 <textarea class="custom_textarea" rows="1" placeholder="Type your text here..."
                   name="answers-${moduleId}[]" id="ckeditor-answer-${moduleId}-4" required
@@ -1157,8 +1157,8 @@ var mathElements = [
             '<label class="custom-control-label" for="answerRadios-' + moduleId + '-' + newAnswerCount + '">Answer ' + newAnswerCount + '</label>' +
           '</legend>' +
           '<legend class="custom_legend custom_legend_right">' +
-            '<img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect ' + incorrect_show_class + ' incorrect-icon" id="incorrect-answer-answerRadios-' + moduleId + '-' + newAnswerCount + '">' +
-            '<img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct ' + correct_show_class + ' correct-icon" id="correct-answer-answerRadios-' + moduleId + '-' + newAnswerCount + '">' +
+            '<img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect ' + incorrect_show_class + ' incorrect-icon" id="incorrect-answer-answerRadios-' + moduleId + '-' + newAnswerCount + '">' +
+            '<img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct ' + correct_show_class + ' correct-icon" id="correct-answer-answerRadios-' + moduleId + '-' + newAnswerCount + '">' +
           '</legend>' +
           '<textarea class="custom_textarea" rows="1" placeholder="Type your text here..." ' +
             'name="answers-' + moduleId + '[]" required data-parsley-trigger="focusout" ' +
@@ -1645,7 +1645,7 @@ var mathElements = [
   // Improved add-more-answer handler: clone a hidden template, assign unique IDs and init editor
   // add a hidden template at the top of the answer container
   if ($('#answer-template').length === 0) {
-    $('#add-more-answer-div').before('<div id="answer-template" class="d-none"><div class="answer-check answer-check-radio pl-0 custom-control custom-radio" id="dymanic_answer__INDEX__"><fieldset class="custom_fielset"><legend class="custom_legend"><input class="custom-control-input" type="checkbox" name="answerRadios" id="answerRadios__INDEX__" value="__INDEX__"><label class="custom-control-label" for="answerRadios__INDEX__">Answer __INDEX__</label></legend><legend class="custom_legend custom_legend_right"><img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios__INDEX__"><img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios__INDEX__"></legend><textarea class="custom_textarea" rows="1" placeholder="Type your text here..." name="answers[]" required data-parsley-trigger="focusout" data-parsley-required-message="This field is required" id="ckeditor-answer__INDEX__"></textarea></fieldset></div></div>');
+    $('#add-more-answer-div').before('<div id="answer-template" class="d-none"><div class="answer-check answer-check-radio pl-0 custom-control custom-radio" id="dymanic_answer__INDEX__"><fieldset class="custom_fielset"><legend class="custom_legend"><input class="custom-control-input" type="checkbox" name="answerRadios" id="answerRadios__INDEX__" value="__INDEX__"><label class="custom-control-label" for="answerRadios__INDEX__">Answer __INDEX__</label></legend><legend class="custom_legend custom_legend_right"><img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios__INDEX__"><img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios__INDEX__"></legend><textarea class="custom_textarea" rows="1" placeholder="Type your text here..." name="answers[]" required data-parsley-trigger="focusout" data-parsley-required-message="This field is required" id="ckeditor-answer__INDEX__"></textarea></fieldset></div></div>');
   }
 
   $(document).on('click',"#add-more-answer", async function() {
@@ -1722,7 +1722,7 @@ var mathElements = [
         answer_count  = 4;
         for (var i = 1; i <= 4; i++) 
         {
-            $("#add-answer-div").append('<div class="answer-check answer-check-radio pl-0 custom-control custom-radio" id="dymanic_answer'+i+'"><fieldset class="custom_fielset"><legend class="custom_legend"><input class="custom-control-input" type="checkbox" name="answerRadios" id="answerRadios'+i+'" value="'+i+'" required="" data-parsley-errors-container="#radio-button-error" data-parsley-required-message="Please select at least one right answer."><label class="custom-control-label" for="answerRadios'+i+'"> Answer '+i+'</label></legend><legend class="custom_legend custom_legend_right"><img src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios'+i+'"><img src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios'+i+'"></legend><textarea class="custom_textarea" rows="1" placeholder="Type your text here..." name="answers[]" required  data-parsley-trigger="focusout" data-parsley-required-message="This field is required" id="ckeditor-answer'+i+'"></textarea></fieldset></div>');
+            $("#add-answer-div").append('<div class="answer-check answer-check-radio pl-0 custom-control custom-radio" id="dymanic_answer'+i+'"><fieldset class="custom_fielset"><legend class="custom_legend"><input class="custom-control-input" type="checkbox" name="answerRadios" id="answerRadios'+i+'" value="'+i+'" required="" data-parsley-errors-container="#radio-button-error" data-parsley-required-message="Please select at least one right answer."><label class="custom-control-label" for="answerRadios'+i+'"> Answer '+i+'</label></legend><legend class="custom_legend custom_legend_right"><img loading="lazy" src="{{ asset('assets/dist/img/Union-3.svg') }}" class="incorrect d-none incorrect-icon" id="incorrect-answer-answerRadios'+i+'"><img loading="lazy" src="{{ asset('assets/dist/img/Checkbox.svg') }}" class="correct d-none correct-icon" id="correct-answer-answerRadios'+i+'"></legend><textarea class="custom_textarea" rows="1" placeholder="Type your text here..." name="answers[]" required  data-parsley-trigger="focusout" data-parsley-required-message="This field is required" id="ckeditor-answer'+i+'"></textarea></fieldset></div>');
             await ClassicEditor.create( document.querySelector( '#ckeditor-answer'+i ), {
               plugins: [ Link, Bold, Italic ,Subscript,Superscript,Underline,ImageBlock,ImageInsert,Paragraph,SimpleUploadAdapter],
               // plugins: [ Link, SimpleUploadAdapter, Bold, Italic ,Subscript,Superscript,Underline],

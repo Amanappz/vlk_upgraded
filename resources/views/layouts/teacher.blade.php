@@ -31,9 +31,9 @@
                         {{-- Brand Logo --}}
                         <a class="flex-shrink-0" href="{{ url('teacher/home') }}">
                             @if(isset($logo_setting) && $logo_setting->image)
-                                <img src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}" class="w-[120px] max-[575px]:w-[100px] max-[1200px]:w-[100px] min-[1201px]:w-[120px]">
+                                <img loading="lazy" src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}" class="w-[120px] max-[575px]:w-[100px] max-[1200px]:w-[100px] min-[1201px]:w-[120px]">
                             @else
-                                <img src="{{ asset('assets/dist/img/logo.svg') }}" class="w-[120px] max-[575px]:w-[100px] max-[1200px]:w-[100px] min-[1201px]:w-[120px]">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/logo.svg') }}" class="w-[120px] max-[575px]:w-[100px] max-[1200px]:w-[100px] min-[1201px]:w-[120px]">
                             @endif
                         </a>
 
@@ -60,9 +60,9 @@
                             <div style="width:80px; display:none;" class="vlk-profile-wrap">
                                 <div class="vlk-profile-pic">
                                     @if(Auth::User()->profile_image)
-                                        <img src="{{ asset('profile-images') }}/{{ Auth::User()->profile_image }}">
+                                        <img loading="lazy" src="{{ asset('profile-images') }}/{{ Auth::User()->profile_image }}">
                                     @else
-                                        <img src="{{ asset('assets/dist/img/profile-pic-avatar.png') }}">
+                                        <img loading="lazy" src="{{ asset('assets/dist/img/profile-pic-avatar.png') }}">
                                     @endif
                                 </div>
                             </div>
@@ -114,9 +114,9 @@
                         <div>
                             <a href="{{ url('teacher/home') }}">
                                 @if(isset($logo_setting) && $logo_setting->image)
-                                    <img src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}">
                                 @else
-                                    <img src="{{ asset('assets/dist/img/logo.svg') }}">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/logo.svg') }}">
                                 @endif
                             </a>
                             @if(isset($footer_setting))
@@ -151,16 +151,16 @@
                             <span class="block h-[1px] w-[124px] bg-[#262626] mb-[15px]"></span>
                             <div class="flex items-center mt-[1.5rem]">
                                 <a href="https://www.facebook.com/VisualLearningKids" target="_blank" class="w-[34px] h-[34px] transition duration-200">
-                                    <img src="{{ asset('assets/dist/img/facebook.svg') }}" class="w-full h-full">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/facebook.svg') }}" class="w-full h-full">
                                 </a>
                                 <a href="https://www.instagram.com/kidsvisuallearning/" target="_blank" class="w-[34px] h-[34px] ml-[0.5rem] transition duration-200">
-                                    <img src="{{ asset('assets/dist/img/instagram.svg') }}" class="w-full h-full">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/instagram.svg') }}" class="w-full h-full">
                                 </a>
                                 <a href="https://www.linkedin.com/in/arles-carballo-a18775210/" target="_blank" class="w-[34px] h-[34px] ml-[0.5rem] transition duration-200">
-                                    <img src="{{ asset('assets/dist/img/linkedin.svg') }}" class="w-full h-full">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/linkedin.svg') }}" class="w-full h-full">
                                 </a>
                                 <a href="https://twitter.com/KidsVisual" target="_blank" class="w-[34px] h-[34px] ml-[0.5rem] transition duration-200">
-                                    <img src="{{ asset('assets/dist/img/twitter.svg') }}" class="w-full h-full">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/twitter.svg') }}" class="w-full h-full">
                                 </a>
                             </div>
                             <p class="mb-0 mt-[1rem] text-[#262626] font-['Nanum_Gothic',sans-serif] font-[600]">

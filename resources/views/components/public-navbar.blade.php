@@ -25,12 +25,12 @@
             {{-- Brand / Logo --}}
             <a href="{{ url('/') }}" class="flex-shrink-0">
                 @if(isset($logo_setting) && $logo_setting->image)
-                    <img src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}"
+                    <img loading="lazy" src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}"
                          style="width: 120px;"
                          class="max-[1200px]:!w-[100px]"
                          alt="Visual Learning Kids">
                 @else
-                    <img src="{{ asset('assets/dist/img/logo.svg') }}"
+                    <img loading="lazy" src="{{ asset('assets/dist/img/logo.svg') }}"
                          style="width: 120px;"
                          class="max-[1200px]:!w-[100px]"
                          alt="Visual Learning Kids">

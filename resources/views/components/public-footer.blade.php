@@ -31,9 +31,9 @@
                     <div>
                         <a href="{{ url('/') }}">
                             @if(isset($logo_setting) && $logo_setting->image)
-                                <img src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}" alt="Visual Learning Kids">
+                                <img loading="lazy" src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}" alt="Visual Learning Kids">
                             @else
-                                <img src="{{ asset('assets/dist/img/logo.svg') }}" alt="Visual Learning Kids">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/logo.svg') }}" alt="Visual Learning Kids">
                             @endif
                         </a>
                         @if(isset($footer_setting) && $footer_setting->value)
@@ -76,16 +76,16 @@
                         <span style="display: block; height: 1px; width: 124px; background-color: #262626; margin-bottom: 15px;"></span>
                         <div style="display: flex; align-items: center; margin-top: 1.5rem;">
                             <a href="https://www.facebook.com/VisualLearningKids" target="_blank" style="width: 34px; height: 34px; display: inline-block; transition: opacity 0.2s ease-in;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
-                                <img src="{{ asset('assets/dist/img/facebook.svg') }}" style="width: 100%; height: 100%;" alt="Facebook">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/facebook.svg') }}" style="width: 100%; height: 100%;" alt="Facebook">
                             </a>
                             <a href="https://www.instagram.com/kidsvisuallearning/" target="_blank" style="width: 34px; height: 34px; display: inline-block; margin-left: 8px; transition: opacity 0.2s ease-in;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
-                                <img src="{{ asset('assets/dist/img/instagram.svg') }}" style="width: 100%; height: 100%;" alt="Instagram">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/instagram.svg') }}" style="width: 100%; height: 100%;" alt="Instagram">
                             </a>
                             <a href="https://www.linkedin.com/in/arles-carballo-a18775210/" target="_blank" style="width: 34px; height: 34px; display: inline-block; margin-left: 8px; transition: opacity 0.2s ease-in;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
-                                <img src="{{ asset('assets/dist/img/linkedin.svg') }}" style="width: 100%; height: 100%;" alt="LinkedIn">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/linkedin.svg') }}" style="width: 100%; height: 100%;" alt="LinkedIn">
                             </a>
                             <a href="https://twitter.com/KidsVisual" target="_blank" style="width: 34px; height: 34px; display: inline-block; margin-left: 8px; transition: opacity 0.2s ease-in;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
-                                <img src="{{ asset('assets/dist/img/twitter.svg') }}" style="width: 100%; height: 100%;" alt="Twitter">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/twitter.svg') }}" style="width: 100%; height: 100%;" alt="Twitter">
                             </a>
                         </div>
                         <p style="color: #262626; font-family: 'Nanum Gothic', sans-serif; font-weight: 600; margin-bottom: 0; margin-top: 1rem;">

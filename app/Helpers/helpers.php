@@ -7,9 +7,63 @@ use App\Models\AdminMyContent;
 use App\Models\StudentAssignment;
 use App\Models\CurriculumFolderVideo;
 
+/**
+ * Internal request-scoped cache for video meta (my_contents row + question count).
+ * Populated by preloadVideoMeta() to eliminate N+1.
+ */
+function _vlkVideoMetaStore(?string $bucket = null, ?string $key = null, $value = null, bool $set = false)
+{
+	static $store = ['content' => [], 'count' => []];
+	if ($bucket === null) return $store;
+	if ($set) { $store[$bucket][$key] = $value; return null; }
+	return $store[$bucket][$key] ?? null;
+}
+
+function _vlkVideoMetaHas(string $bucket, string $key): bool
+{
+	return array_key_exists($key, _vlkVideoMetaStore()[$bucket] ?? []);
+}
+
+/**
+ * Preload my_contents + question counts for a list of YouTube video IDs in 2 queries.
+ * Use before rendering a list view that calls convertYoutubeVideoDuration / countVideoQuestions
+ * with content_id=null (admin trending / dashboard listings).
+ */
+function preloadVideoMeta(array $video_ids): void
+{
+	$uid = \Illuminate\Support\Facades\Auth::id();
+	if (! $uid || empty($video_ids)) return;
+
+	$contents = MyContent::whereIn('video_id', $video_ids)
+		->where('user_id', $uid)
+		->whereNull('id') // legacy query uses id=null for trending case
+		->get()
+		->keyBy('video_id');
+
+	$qCounts = Question::whereIn('video_id', $video_ids)
+		->where('user_id', $uid)
+		->whereNull('content_id')
+		->selectRaw('video_id, count(*) as c')
+		->groupBy('video_id')
+		->pluck('c', 'video_id')
+		->all();
+
+	foreach ($video_ids as $vid) {
+		_vlkVideoMetaStore('content', $uid.'|'.$vid.'|null', $contents[$vid] ?? null, true);
+		_vlkVideoMetaStore('count',   $uid.'|'.$vid.'|null', isset($qCounts[$vid]) ? (int) $qCounts[$vid] : false, true);
+	}
+}
+
 function convertYoutubeVideoDuration($duration,$video_id,$content_id)
 {
-	$my_content = MyContent::where(['video_id'=>$video_id,'id'=>$content_id,'user_id'=>Auth::User()->id])->first();
+	$uid = \Illuminate\Support\Facades\Auth::id();
+	$key = $uid.'|'.$video_id.'|'.($content_id ?? 'null');
+	if (_vlkVideoMetaHas('content', $key)) {
+		$my_content = _vlkVideoMetaStore('content', $key);
+	} else {
+		$my_content = MyContent::where(['video_id'=>$video_id,'id'=>$content_id,'user_id'=>$uid])->first();
+		_vlkVideoMetaStore('content', $key, $my_content, true);
+	}
 	if($my_content)
 	{
 		$time = round($my_content->video_end_time - $my_content->video_start_time);
@@ -30,28 +84,26 @@ function convertYoutubeVideoDuration($duration,$video_id,$content_id)
 
 function countVideoQuestions($video_id,$content_id)
 {
-	$questions = Question::where(['video_id'=>$video_id,'content_id'=>$content_id,'user_id'=>Auth::User()->id])->get()->toArray();
-	if(!empty($questions))
-	{
-		return count($questions);
+	$uid = \Illuminate\Support\Facades\Auth::id();
+	$key = $uid.'|'.$video_id.'|'.($content_id ?? 'null');
+	if (_vlkVideoMetaHas('count', $key)) {
+		return _vlkVideoMetaStore('count', $key);
 	}
-	else
-	{
-		return false;
-	}
+	$count = Question::where(['video_id'=>$video_id,'content_id'=>$content_id,'user_id'=>$uid])->count();
+	$value = $count > 0 ? $count : false;
+	_vlkVideoMetaStore('count', $key, $value, true);
+	return $value;
 }
 
 function countOtherVideoQuestions($video_id,$content_id)
 {
-	$questions = Question::where(['video_id'=>$video_id,'content_id'=>$content_id])->get()->toArray();
-	if(!empty($questions))
-	{
-		return count($questions);
+	static $cache = [];
+	$key = $video_id.'|'.($content_id ?? 'null');
+	if (! array_key_exists($key, $cache)) {
+		$count = Question::where(['video_id'=>$video_id,'content_id'=>$content_id])->count();
+		$cache[$key] = $count > 0 ? $count : false;
 	}
-	else
-	{
-		return false;
-	}
+	return $cache[$key];
 }
 
 function countVideoQuestionsAdmin($video_id,$content_id,$admin_id)

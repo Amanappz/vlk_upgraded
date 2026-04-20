@@ -144,7 +144,7 @@
             <td>
                 <div class="trending_video_wrapper" style="background-image: url({{$video_detail->items[0]->snippet->thumbnails->medium->url}}); background-size: contain; background-repeat: no-repeat;background-position: center center;width: 120px;height: 70px;">
                     <a href="{{ url('video') }}/{{ $video_detail->items[0]->id }}/{{'show'}}/{{$content_array[$key]['content_id']}}?assignment={{$content_id}}" class="play_icon">
-                        <img src="{{ asset('assets/dist/img/Buttons-Play.svg') }}">
+                        <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-Play.svg') }}">
                     </a>
                 </div>
             </td>

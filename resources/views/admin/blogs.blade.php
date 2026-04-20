@@ -896,7 +896,7 @@ $(document).on('click','.add_blogs',function()
             {
               image_array.push(data.media);
               var image_url = "{{ url('/') }}"+"/blog-images/"+data.media;
-              var html = "<div class='position-relative mb-4'><img src="+image_url+" width='105' height='120' class='mr-3 img_"+data.id+" edit-blog-img'><span style='cursor:pointer;' data-id="+data.id+" class='remove_img cross-icon'><i class='fa fa-times' aria-hidden='true'></i></span></div>";
+              var html = "<div class='position-relative mb-4'><img loading="lazy" src="+image_url+" width='105' height='120' class='mr-3 img_"+data.id+" edit-blog-img'><span style='cursor:pointer;' data-id="+data.id+" class='remove_img cross-icon'><i class='fa fa-times' aria-hidden='true'></i></span></div>";
               $('#image-div').append(html);
             }
             console.log(data);

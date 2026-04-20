@@ -41,7 +41,7 @@
 
     {{-- Header: Forgot Password + Login link --}}
     <h3 class="text-[26px] font-bold text-[#262626]" style="font-family: 'Nanum Gothic', sans-serif;">Forgot Password
-        <a href="{{ url('login') }}/{{ $role }}" class="float-right text-[24px] font-semibold text-[#BBBBBB]" style="font-family: 'Nanum Gothic', sans-serif;">Login <img src="{{ asset('assets/dist/img/right-arrow-circular-button.svg') }}" class="w-[25px] h-auto ml-[8px] inline"></a>
+        <a href="{{ url('login') }}/{{ $role }}" class="float-right text-[24px] font-semibold text-[#BBBBBB]" style="font-family: 'Nanum Gothic', sans-serif;">Login <img loading="lazy" src="{{ asset('assets/dist/img/right-arrow-circular-button.svg') }}" class="w-[25px] h-auto ml-[8px] inline"></a>
     </h3>
 
     {{-- Student form: email-based reset --}}

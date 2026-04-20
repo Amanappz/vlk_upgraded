@@ -64,7 +64,7 @@ $student_videos_avg_score = 0;
                     <div class="{{$class}} gradeBookVideoWrp">
                         <div class="gradeBookContent">
                             @if(isset($video_info[$key]->snippet->thumbnails->medium->url))
-                            <img src="{{$video_info[$key]->snippet->thumbnails->medium->url}}" alt="" class="img-fluid">
+                            <img loading="lazy" src="{{$video_info[$key]->snippet->thumbnails->medium->url}}" alt="" class="img-fluid">
                             @else
                             N/A
                             @endif

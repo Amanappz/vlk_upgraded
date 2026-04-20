@@ -125,6 +125,11 @@ return [
     |
     */
 
-    'serializable_classes' => false,
+    /*
+     * Allow stdClass (safe — no methods, no gadget chain). Required because
+     * TeacherController caches json_decoded YouTube API responses as stdClass
+     * trees accessed in views via object syntax ($v->items[0]->id).
+     */
+    'serializable_classes' => [\stdClass::class],
 
 ];

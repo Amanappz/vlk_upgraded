@@ -29,9 +29,9 @@
                         @endphp
                         <a class="flex-shrink-0" href="{{ url($url) }}">
                             @if(isset($logo_setting) && $logo_setting->image)
-                                <img src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}" class="w-[120px] max-[575px]:w-[100px] max-[1200px]:w-[100px] min-[1201px]:w-[120px]">
+                                <img loading="lazy" src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}" class="w-[120px] max-[575px]:w-[100px] max-[1200px]:w-[100px] min-[1201px]:w-[120px]">
                             @else
-                                <img src="{{ asset('assets/dist/img/logo.svg') }}" class="w-[120px] max-[575px]:w-[100px] max-[1200px]:w-[100px] min-[1201px]:w-[120px]">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/logo.svg') }}" class="w-[120px] max-[575px]:w-[100px] max-[1200px]:w-[100px] min-[1201px]:w-[120px]">
                             @endif
                         </a>
 
@@ -68,7 +68,7 @@
                 <div class="flex flex-wrap items-center mx-0 bg-[#22C284] rounded-[.45rem]">
                     {{-- Green Left Panel with Image (login_image_holder) --}}
                     <div class="hidden sm:block sm:w-5/12 md:w-4/12 px-0">
-                        <img src="{{ asset('assets/dist/img/' . (View::hasSection('auth-image') ? View::getSection('auth-image') : 'Teacher-login@2x.png')) }}" class="w-full h-auto">
+                        <img loading="lazy" src="{{ asset('assets/dist/img/' . (View::hasSection('auth-image') ? View::getSection('auth-image') : 'Teacher-login@2x.png')) }}" class="w-full h-auto">
                     </div>
 
                     {{-- Right Panel with Form (login_form_holder) --}}
@@ -95,9 +95,9 @@
                             @endphp
                             <a href="{{ url($footer_url) }}">
                                 @if(isset($logo_setting) && $logo_setting->image)
-                                    <img src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}">
                                 @else
-                                    <img src="{{ asset('assets/dist/img/logo.svg') }}">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/logo.svg') }}">
                                 @endif
                             </a>
                             @if(isset($footer_setting))
@@ -132,16 +132,16 @@
                             <span class="block h-[1px] w-[124px] bg-[#262626] mb-[15px]"></span>
                             <div class="flex items-center mt-[1.5rem]">
                                 <a href="https://www.facebook.com/VisualLearningKids" target="_blank" class="w-[34px] h-[34px] transition duration-200">
-                                    <img src="{{ asset('assets/dist/img/facebook.svg') }}" class="w-full h-full">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/facebook.svg') }}" class="w-full h-full">
                                 </a>
                                 <a href="https://www.instagram.com/kidsvisuallearning/" target="_blank" class="w-[34px] h-[34px] ml-[0.5rem] transition duration-200">
-                                    <img src="{{ asset('assets/dist/img/instagram.svg') }}" class="w-full h-full">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/instagram.svg') }}" class="w-full h-full">
                                 </a>
                                 <a href="https://www.linkedin.com/in/arles-carballo-a18775210/" target="_blank" class="w-[34px] h-[34px] ml-[0.5rem] transition duration-200">
-                                    <img src="{{ asset('assets/dist/img/linkedin.svg') }}" class="w-full h-full">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/linkedin.svg') }}" class="w-full h-full">
                                 </a>
                                 <a href="https://twitter.com/KidsVisual" target="_blank" class="w-[34px] h-[34px] ml-[0.5rem] transition duration-200">
-                                    <img src="{{ asset('assets/dist/img/twitter.svg') }}" class="w-full h-full">
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/twitter.svg') }}" class="w-full h-full">
                                 </a>
                             </div>
                             <p class="mb-0 mt-[1rem] text-[#262626] font-['Nanum_Gothic',sans-serif] font-[600]">
@@ -182,7 +182,7 @@
             el.addEventListener('click', function() {
                 var base_path = document.querySelector('meta[name="base-url"]').getAttribute('content');
                 if (!el.classList.contains('playing')) {
-                    var html = '<img src="' + base_path + 'audio/announcement.gif" style="margin-top: -4px;width:48px;height:43px;cursor: pointer;">';
+                    var html = '<img loading="lazy" src="' + base_path + 'audio/announcement.gif" style="margin-top: -4px;width:48px;height:43px;cursor: pointer;">';
                     playSound(base_path + 'audio/VisualLearningKidsIntro.wav');
                     el.innerHTML = html;
                     el.classList.remove('paused');

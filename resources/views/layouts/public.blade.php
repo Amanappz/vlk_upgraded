@@ -34,7 +34,7 @@
             el.addEventListener('click', function() {
                 var base = document.querySelector('meta[name="base-url"]') ? document.querySelector('meta[name="base-url"]').getAttribute('content') : '/';
                 if (!el.classList.contains('playing')) {
-                    el.innerHTML = '<img src="' + base + 'audio/announcement.gif" style="margin-top:-4px;width:48px;height:43px;cursor:pointer;">';
+                    el.innerHTML = '<img loading="lazy" src="' + base + 'audio/announcement.gif" style="margin-top:-4px;width:48px;height:43px;cursor:pointer;">';
                     playSound(base + 'audio/VisualLearningKidsIntro.wav');
                     el.classList.add('playing');
                     el.classList.remove('paused');

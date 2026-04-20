@@ -103,10 +103,10 @@
                             <div class="player__controls row align-items-center py-3 mx-0">
                                 <div class="col-lg-1 col-md-2 col-sm-1 col-2 order-1 pr-1">
                                     <button class="player__button toggle btn" id="play">
-                                        <img src="{{ asset('assets/dist/img/Buttons-vid-Play.svg') }}">
+                                        <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-vid-Play.svg') }}">
                                     </button>
                                     <button class="player__button toggle btn" id="pause" style="display:none;">
-                                        <img src="{{ asset('assets/dist/img/Buttons-Pause.svg') }}">
+                                        <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-Pause.svg') }}">
                                     </button>
                                 </div>
                                 <div class="col-lg-9 col-md-8 col-sm-8 col-7 order-2 pr-2 pl-sm-4 pl-md-0">
@@ -273,7 +273,7 @@
                             }
                             var decoded_ans = $('<div />').html(value.answer).text();
                             var parsed_ans = $.parseHTML(decoded_ans);
-                            $('#video-answer-div').append('<input type="hidden" name="answers_id_array[]" value=' + value.id + '><div class="answer-check answer-check-radio pl-0 custom-control custom-radio"><fieldset class="custom_fielset"><legend class="custom_legend"><input class="custom-control-input" type="checkbox" name="answerRadioss" ' + radio_button_status + ' ' + radio_button_disabled + ' id="answerRadios' + answer_number + '" value="' + answer_number + '" data-answer-id=' + value.id + '><label class="custom-control-label" for="answerRadios' + answer_number + '">Answer ' + answer_number + '</label></legend><legend class="custom_legend custom_legend_right"><img src="{{ asset("assets/dist/img/Union-3.svg") }}" class="incorrect ' + incorrect_icon_class + ' incorrect-icon" id="incorrect-answer-answerRadios' + answer_number + '"><img src="{{ asset("assets/dist/img/Checkbox.svg") }}" class="correct ' + correct_icon_class + ' correct-icon" id="correct-answer-answerRadios' + answer_number + '"></legend><div class="custom_textarea" rows="1" id="ckeditor-answer' + answer_number + '" readonly></div></fieldset></div>');
+                            $('#video-answer-div').append('<input type="hidden" name="answers_id_array[]" value=' + value.id + '><div class="answer-check answer-check-radio pl-0 custom-control custom-radio"><fieldset class="custom_fielset"><legend class="custom_legend"><input class="custom-control-input" type="checkbox" name="answerRadioss" ' + radio_button_status + ' ' + radio_button_disabled + ' id="answerRadios' + answer_number + '" value="' + answer_number + '" data-answer-id=' + value.id + '><label class="custom-control-label" for="answerRadios' + answer_number + '">Answer ' + answer_number + '</label></legend><legend class="custom_legend custom_legend_right"><img loading="lazy" src="{{ asset("assets/dist/img/Union-3.svg") }}" class="incorrect ' + incorrect_icon_class + ' incorrect-icon" id="incorrect-answer-answerRadios' + answer_number + '"><img loading="lazy" src="{{ asset("assets/dist/img/Checkbox.svg") }}" class="correct ' + correct_icon_class + ' correct-icon" id="correct-answer-answerRadios' + answer_number + '"></legend><div class="custom_textarea" rows="1" id="ckeditor-answer' + answer_number + '" readonly></div></fieldset></div>');
                             $('#ckeditor-answer' + answer_number).append(parsed_ans);
                         });
                     }
@@ -306,7 +306,7 @@
         $('#add-question-div').fadeOut().delay(1000).fadeIn();
         status = 'debate';
         updateAssignmentStatusFunction(status);
-        $('#added-question').html('<img src="{{ url("/assets/dist/img/loader_2.gif") }}" style="width:13%;height:13%;margin-top:10%;">');
+        $('#added-question').html('<img loading="lazy" src="{{ url("/assets/dist/img/loader_2.gif") }}" style="width:13%;height:13%;margin-top:10%;">');
         renderQuestionAnswer($('#question-id').val(), $(this).attr('data-question-number'), 'submit');
     });
 

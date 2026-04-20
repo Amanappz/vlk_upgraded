@@ -76,7 +76,7 @@
 
     {{-- Header: Login + Register link --}}
     <h3 class="text-[26px] font-bold text-[#262626]" style="font-family: 'Nanum Gothic', sans-serif;">Login
-        <a href="{{ url('signup') }}/{{ $role }}" class="float-right text-[24px] font-semibold text-[#BBBBBB]" style="font-family: 'Nanum Gothic', sans-serif;">Register <img src="{{ asset('assets/dist/img/right-arrow-circular-button.svg') }}" class="w-[25px] h-auto ml-[8px] inline"></a>
+        <a href="{{ url('signup') }}/{{ $role }}" class="float-right text-[24px] font-semibold text-[#BBBBBB]" style="font-family: 'Nanum Gothic', sans-serif;">Register <img loading="lazy" src="{{ asset('assets/dist/img/right-arrow-circular-button.svg') }}" class="w-[25px] h-auto ml-[8px] inline"></a>
     </h3>
 
     {{-- Login Form --}}
@@ -188,10 +188,10 @@
     <h3 class="mt-4 mb-3 text-[26px] font-bold text-[#262626]" style="font-family: 'Nanum Gothic', sans-serif;">Social Login</h3>
     <div class="flex items-center">
         <a href="{{ url('login/google') }}/{{ $role }}" class="mr-3">
-            <img src="{{ asset('assets/dist/img/google.svg') }}" class="w-[34px] h-[34px]" alt="Google">
+            <img loading="lazy" src="{{ asset('assets/dist/img/google.svg') }}" class="w-[34px] h-[34px]" alt="Google">
         </a>
         <a href="{{ url('login/facebook') }}/{{ $role }}" class="mr-3">
-            <img src="{{ asset('assets/dist/img/facebook.svg') }}" class="w-[34px] h-[34px]" alt="Facebook">
+            <img loading="lazy" src="{{ asset('assets/dist/img/facebook.svg') }}" class="w-[34px] h-[34px]" alt="Facebook">
         </a>
     </div>
 

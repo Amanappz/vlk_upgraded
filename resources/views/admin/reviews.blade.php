@@ -874,7 +874,7 @@ $(document).on('click','.add_review',function()
           $('input[type="file"]').removeAttr('required');
               image_array.push(data.data.image);
               var image_url = "{{ url('/') }}"+"/review-images/"+data.data.image;
-              var html = "<div class='position-relative mb-4'><img src="+image_url+" width='105' height='120' class='mr-3 img_"+data.data.id+" edit-review-img'></div>";
+              var html = "<div class='position-relative mb-4'><img loading="lazy" src="+image_url+" width='105' height='120' class='mr-3 img_"+data.data.id+" edit-review-img'></div>";
               $('#image-div').append(html);
         }  
       },

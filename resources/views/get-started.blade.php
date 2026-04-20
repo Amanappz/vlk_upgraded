@@ -65,10 +65,10 @@
                 {{-- Logo --}}
                 <a href="{{ url('/') }}" style="flex-shrink: 0; display: inline-block;">
                     @if(isset($logo_setting) && $logo_setting->image)
-                        <img src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}"
+                        <img loading="lazy" src="{{ asset('assets/dist/img') }}/{{ $logo_setting->image }}"
                              style="width: 120px;" class="max-[1200px]:!w-[100px]" alt="VLK">
                     @else
-                        <img src="{{ asset('assets/dist/img/logo.svg') }}"
+                        <img loading="lazy" src="{{ asset('assets/dist/img/logo.svg') }}"
                              style="width: 120px;" class="max-[1200px]:!w-[100px]" alt="VLK">
                     @endif
                 </a>

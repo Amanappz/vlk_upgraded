@@ -2757,7 +2757,8 @@ class AdminController extends Controller
     }
     else
     {
-      return view('admin.district');
+      $districts = School::where('status','active')->get()->toArray();
+      return view('admin.district', compact('districts'));
     }
   }
   public function deleteDistrict(Request $request)
@@ -3644,9 +3645,9 @@ class AdminController extends Controller
     }
   }
 
-  public function getBlogs(int $folder_id=null,Request $request)
+  public function getBlogs(Request $request, int $folder_id=null)
   {
-    if ($request->ajax()) 
+    if ($request->ajax())
     {
       $blogs = Blog::where('folder_id',$folder_id)->orderBy('id','desc')->get();
       return Datatables::of($blogs)

@@ -22,7 +22,7 @@
                 <div class="ml-auto flex items-center w-full">
                     <input type="text" class="flex-1 bg-[#F1F9FF] border border-[#22C284] h-[50px] rounded-l-[.85rem] px-[12px] placeholder:text-[#bfbfbf] placeholder:font-['Nanum_Gothic',sans-serif] placeholder:font-[500] focus:outline-none focus:border-[#22C284]" placeholder="Search...">
                     <button type="button" class="bg-[#22C284] h-[50px] w-[50px] min-w-[50px] p-0 text-center rounded-r-[.85rem] flex items-center justify-center border border-[#22C284]">
-                        <img src="{{ asset('assets/dist/img/search.svg') }}" class="w-[22px] h-auto">
+                        <img loading="lazy" src="{{ asset('assets/dist/img/search.svg') }}" class="w-[22px] h-auto">
                     </button>
                 </div>
             </div>
@@ -34,13 +34,13 @@
             <div class="w-full sm:w-6/12 md:w-4/12 mt-[3rem] px-[15px] group">
                 <div class="w-full h-auto bg-[#F2F2F1] p-[15px_12px] rounded-[0.75rem] transition duration-200 min-h-[240px] max-h-[250px] overflow-hidden group-hover:shadow-[0px_1px_9px_#b9b1b1]">
                     @if($curriculum['id'] == 1)
-                    <img src="{{ asset('assets/dist/img/Elimentary-School.png') }}" class="w-full h-auto">
+                    <img loading="lazy" src="{{ asset('assets/dist/img/Elimentary-School.png') }}" class="w-full h-auto">
                     @elseif($curriculum['id'] == 2)
-                    <img src="{{ asset('assets/dist/img/Middel_chool.png') }}" class="w-full h-auto">
+                    <img loading="lazy" src="{{ asset('assets/dist/img/Middel_chool.png') }}" class="w-full h-auto">
                     @elseif($curriculum['id'] == 3)
-                    <img src="{{ asset('assets/dist/img/High-school.png') }}" class="w-full h-auto">
+                    <img loading="lazy" src="{{ asset('assets/dist/img/High-school.png') }}" class="w-full h-auto">
                     @else
-                    <img src="{{ asset('assets/dist/img/Elimentary-School.png') }}" class="w-full h-auto">
+                    <img loading="lazy" src="{{ asset('assets/dist/img/Elimentary-School.png') }}" class="w-full h-auto">
                     @endif
                 </div>
                 <div class="text-center mt-[1rem]">
@@ -103,7 +103,7 @@
             <div class="w-full sm:w-6/12 md:w-4/12 mt-[3rem] px-[15px]">
                 <div class="flex items-center bg-white rounded shadow-sm border border-gray-200 p-[10px]">
                     <span class="w-[50px] h-[50px] flex-shrink-0 flex items-center justify-center">
-                        <img src="{{ $file_icon_url }}" class="max-w-full max-h-full">
+                        <img loading="lazy" src="{{ $file_icon_url }}" class="max-w-full max-h-full">
                     </span>
                     <div class="flex justify-between pl-[8px] items-center flex-1 min-w-0">
                         @if($content_file['link'])
@@ -141,9 +141,9 @@
                 <div class="w-full sm:w-6/12 md:w-4/12 mt-[3rem] px-[15px]">
                     <div>
                         <div class="w-full h-[250px] relative bg-[#F1F9FF] overflow-hidden">
-                            <img src="{{ $video_detail->items[0]->snippet->thumbnails->medium->url }}" alt="{{ $video_detail->items[0]->snippet->title }}" class="w-full h-full object-contain">
+                            <img loading="lazy" src="{{ $video_detail->items[0]->snippet->thumbnails->medium->url }}" alt="{{ $video_detail->items[0]->snippet->title }}" class="w-full h-full object-contain">
                             <a href="{{ url('video') }}/{{ $video_detail->items[0]->id }}/show/{{ $content_id }}" class="absolute w-full h-full top-0 left-0 flex items-center justify-center">
-                                <img src="{{ asset('assets/dist/img/Buttons-Play.svg') }}" class="w-[65px] h-auto">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-Play.svg') }}" class="w-[65px] h-auto">
                             </a>
                         </div>
                         <h4 class="text-[#262626] text-[18px] font-['Nanum_Gothic',sans-serif] font-[800] mt-[12px] mb-[6px]">{{ \Illuminate\Support\Str::limit($video_detail->items[0]->snippet->title, 30, ' ...') }}</h4>
@@ -158,7 +158,7 @@
                                 $total_questions = countVideoQuestions($video_detail->items[0]->id, $my_contents[$key]['id'])
                                 @endphp
                                 @if($total_questions != false)
-                                <img src="{{ asset('assets/dist/img/question.svg') }}" class="mr-[0.25rem] inline">{{ $total_questions }}
+                                <img loading="lazy" src="{{ asset('assets/dist/img/question.svg') }}" class="mr-[0.25rem] inline">{{ $total_questions }}
                                 @endif
                             </span>
                             <span class="ml-[1rem] inline-flex items-center">

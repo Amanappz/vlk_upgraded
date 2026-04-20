@@ -123,7 +123,7 @@
                         "
                          class="max-[767px]:!flex-[0_0_100%] max-[767px]:!max-w-full max-[767px]:!mt-[30px] max-[767px]:!px-[15px]">
                         {{-- @1201px+: margin-left: 12% --}}
-                        <img src="{{ asset('assets/dist/img/Group-87@2x.png') }}"
+                        <img loading="lazy" src="{{ asset('assets/dist/img/Group-87@2x.png') }}"
                              style="max-width: 100%; height: auto; display: block; margin-left: 12%;"
                              class="max-[1200px]:!ml-0"
                              alt="Visual Learning Kids">
@@ -141,7 +141,7 @@
             </div>
             <div style="flex:0 0 50%;max-width:50%;padding-right:0;"
                  class="max-[767px]:!flex-[0_0_100%] max-[767px]:!max-w-full max-[767px]:mt-[30px]">
-                <img src="{{ asset('assets/dist/img/Group-87@2x.png') }}" style="max-width:100%;height:auto;display:block;margin-left:12%;" class="max-[1200px]:!ml-0" alt="">
+                <img loading="lazy" src="{{ asset('assets/dist/img/Group-87@2x.png') }}" style="max-width:100%;height:auto;display:block;margin-left:12%;" class="max-[1200px]:!ml-0" alt="">
             </div>
         </div>
         @endif
@@ -210,7 +210,7 @@
             {{-- Image col: col-md-6 --}}
             <div style="flex: 0 0 50%; max-width: 50%; padding: 0 15px; box-sizing: border-box;"
                  class="max-[767px]:!flex-[0_0_100%] max-[767px]:!max-w-full">
-                <img src="{{ asset('assets/dist/img/Group-88@2x.png') }}"
+                <img loading="lazy" src="{{ asset('assets/dist/img/Group-88@2x.png') }}"
                      style="max-width: 100%; height: auto; margin-top: 3rem; display: block;"
                      class="max-[767px]:!mt-0"
                      alt="Our Method">
@@ -231,7 +231,7 @@
         @else
         <div style="display: flex; flex-wrap: wrap; align-items: center; margin: 0 -15px;">
             <div style="flex:0 0 50%;max-width:50%;padding:0 15px;">
-                <img src="{{ asset('assets/dist/img/Group-88@2x.png') }}" style="max-width:100%;height:auto;margin-top:3rem;display:block;" alt="">
+                <img loading="lazy" src="{{ asset('assets/dist/img/Group-88@2x.png') }}" style="max-width:100%;height:auto;margin-top:3rem;display:block;" alt="">
             </div>
             <div style="flex:0 0 50%;max-width:50%;padding:0 15px 0 3rem;">
                 <h1 style="font-family:'Nanum Gothic',sans-serif;font-size:32px;font-weight:700;color:#262626;">Our method engages students in a way they can learn</h1>
@@ -274,7 +274,7 @@
             {{-- Image col: col-md-6 --}}
             <div style="flex: 0 0 50%; max-width: 50%; padding: 0 15px; box-sizing: border-box;"
                  class="max-[767px]:!flex-[0_0_100%] max-[767px]:!max-w-full max-[767px]:!order-2">
-                <img src="{{ asset('assets/dist/img/Group 89@2x.png') }}"
+                <img loading="lazy" src="{{ asset('assets/dist/img/Group 89@2x.png') }}"
                      style="max-width: 100%; height: auto; margin-top: 3rem; display: block;"
                      class="max-[767px]:!mt-0"
                      alt="All Students Learn">
@@ -287,7 +287,7 @@
                 <p style="margin-top:1.5rem;font-family:'Nanum Gothic',sans-serif;font-size:18px;color:#262626;font-weight:500;">Experience the power of engaging your class with our dynamic LIVE Mode feature.</p>
             </div>
             <div style="flex:0 0 50%;max-width:50%;padding:0 15px;">
-                <img src="{{ asset('assets/dist/img/Group 89@2x.png') }}" style="max-width:100%;height:auto;margin-top:3rem;display:block;" alt="">
+                <img loading="lazy" src="{{ asset('assets/dist/img/Group 89@2x.png') }}" style="max-width:100%;height:auto;margin-top:3rem;display:block;" alt="">
             </div>
         </div>
         @endif
@@ -338,7 +338,7 @@
     {{-- Laptop background image (CSS ::before equivalent) --}}
     <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; overflow: hidden;"
          class="max-[767px]:hidden">
-        <img src="{{ asset('assets/dist/img/laptop@2x.png') }}"
+        <img loading="lazy" src="{{ asset('assets/dist/img/laptop@2x.png') }}"
              style="position: absolute; width: 1200px; height: 800px; object-fit: contain; top: -54px; left: -32px; background-repeat: no-repeat;"
              class="max-[991px]:!scale-[1] max-[991px]:!top-[36%] max-[991px]:!left-[-195px]"
              alt="">
@@ -396,7 +396,7 @@
                             {{-- .testi_image: 150×150px, border-radius 100% --}}
                             <div style="border-radius: 100%; overflow: hidden; width: 150px; height: 150px;"
                                  class="max-[575px]:!w-[100px] max-[575px]:!h-[100px] max-[575px]:mx-auto">
-                                <img src="{{ asset('review-images') }}/{{ $review->image }}"
+                                <img loading="lazy" src="{{ asset('review-images') }}/{{ $review->image }}"
                                      style="width: 100%; height: 100%; object-fit: cover; display: block;"
                                      alt="{{ $review->reviewer }}">
                             </div>
@@ -417,7 +417,7 @@
                                 <div style="flex: 0 0 41.666%; max-width: 41.666%; display: flex; align-items: center; padding-left: 0;"
                                      class="max-[575px]:!flex-[0_0_100%] max-[575px]:!max-w-full">
                                     @for($s = $review->ratings; $s >= 1; $s--)
-                                    <img src="{{ asset('assets/dist/img/stars.svg') }}"
+                                    <img loading="lazy" src="{{ asset('assets/dist/img/stars.svg') }}"
                                          style="margin-right: 0.5rem; width: 18px; height: 18px;"
                                          class="max-[575px]:w-[14px] max-[575px]:h-[14px]"
                                          alt="star">
@@ -545,7 +545,7 @@
             el.addEventListener('click', function() {
                 var base = document.querySelector('meta[name="base-url"]').getAttribute('content');
                 if (!el.classList.contains('playing')) {
-                    el.innerHTML = '<img src="' + base + 'audio/announcement.gif" style="margin-top:-4px;width:48px;height:43px;cursor:pointer;">';
+                    el.innerHTML = '<img loading="lazy" src="' + base + 'audio/announcement.gif" style="margin-top:-4px;width:48px;height:43px;cursor:pointer;">';
                     playSound(base + 'audio/VisualLearningKidsIntro.wav');
                     el.classList.add('playing');
                     el.classList.remove('paused');

@@ -144,7 +144,7 @@
           @if($content_file['file_type'] == 'new' && $content_file['state_id'] != null && Auth::User()->district == $content_file['state_id'])
           <div class="col-md-4 col-sm-6 mt-5" id="{{$content_file['id']}}">
               <div class="info-box">
-                <span class="info-box-icon  elevation-1"><img src="{{$url}}"></span>
+                <span class="info-box-icon  elevation-1"><img loading="lazy" src="{{$url}}"></span>
                   <div class="d-flex justify-content-between pl-2 align-items-center" style="flex: 1">
                     @if($content_file['link'])
                     <a href="{{$content_file['link']}}" target="_blank"><span class="doc-file-name">{{$file_name}}</span></a>
@@ -167,7 +167,7 @@
           @elseif(($content_file['file_type'] == 'new' || $content_file['file_type'] == 'old') && $content_file['state_id'] == null)
           <div class="col-md-4 col-sm-6 mt-5" id="{{$content_file['id']}}">
               <div class="info-box">
-                <span class="info-box-icon  elevation-1"><img src="{{$url}}"></span>
+                <span class="info-box-icon  elevation-1"><img loading="lazy" src="{{$url}}"></span>
                   <div class="d-flex justify-content-between pl-2 align-items-center" style="flex: 1">
                     @if($content_file['state_file'] != null)
                       @if($content_file['link'])
@@ -223,7 +223,7 @@
             <div class="trending_video_col">
                 <div class="trending_video_wrapper" style="background-image: url({{$video_detail->items[0]->snippet->thumbnails->medium->url}}); background-size: contain; background-repeat: no-repeat;background-position: center center;">
                     <a href="#" class="play_icon">
-                        <!-- <img src="{{ asset('assets/dist/img/Buttons-Play.svg') }}"> -->
+                        <!-- <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-Play.svg') }}"> -->
                     </a>
                 </div>
                 <h4>{{\Illuminate\Support\Str::limit($video_detail->items[0]->snippet->title,$limit = 30, $end = ' ...')}}</h4>
@@ -238,7 +238,7 @@
                         $total_questions = countVideoQuestionsAdmin($video_detail->items[0]->id,$content_id[$key],Auth::User()->id)
                         @endphp
                         @if($total_questions != false)
-                        <img src="{{ asset('assets/dist/img/question.svg') }}" class="mr-1">{{$total_questions}}
+                        <img loading="lazy" src="{{ asset('assets/dist/img/question.svg') }}" class="mr-1">{{$total_questions}}
                         @endif
                     </span>
                     <span class="checkbox ml-3">

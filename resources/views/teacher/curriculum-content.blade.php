@@ -73,7 +73,7 @@
                 <div class="w-full sm:w-6/12 md:w-4/12 mt-[3rem] px-[15px]">
                     <div class="flex items-center bg-white rounded shadow-sm border border-gray-200 p-[10px]">
                         <span class="w-[50px] h-[50px] flex-shrink-0 flex items-center justify-center">
-                            <img src="{{ $file_icon_url }}" class="max-w-full max-h-full">
+                            <img loading="lazy" src="{{ $file_icon_url }}" class="max-w-full max-h-full">
                         </span>
                         <div class="flex justify-between pl-[8px] items-center flex-1 min-w-0">
                             @if($content_file['link'] ?? false)
@@ -97,9 +97,9 @@
                 <div class="w-full sm:w-6/12 md:w-4/12 mt-[3rem] px-[15px]">
                     <div>
                         <div class="w-full h-[250px] relative bg-[#F1F9FF] overflow-hidden">
-                            <img src="{{ $video_detail->items[0]->snippet->thumbnails->medium->url }}" alt="{{ $video_detail->items[0]->snippet->title }}" class="w-full h-full object-contain">
+                            <img loading="lazy" src="{{ $video_detail->items[0]->snippet->thumbnails->medium->url }}" alt="{{ $video_detail->items[0]->snippet->title }}" class="w-full h-full object-contain">
                             <a href="{{ url('video') }}/{{ $video_detail->items[0]->id }}/show/{{ $content_ids[$key] ?? 0 }}" class="absolute w-full h-full top-0 left-0 flex items-center justify-center">
-                                <img src="{{ asset('assets/dist/img/Buttons-Play.svg') }}" class="w-[65px] h-auto">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-Play.svg') }}" class="w-[65px] h-auto">
                             </a>
                         </div>
                         <h4 class="text-[#262626] text-[18px] font-['Nanum_Gothic',sans-serif] font-[800] mt-[12px] mb-[6px]">{{ \Illuminate\Support\Str::limit($video_detail->items[0]->snippet->title, 30, ' ...') }}</h4>
@@ -114,7 +114,7 @@
                                 $total_questions = countVideoQuestionsAdmin($video_detail->items[0]->id, $content_ids[$key] ?? 0, $admin_ids[$key] ?? 0)
                                 @endphp
                                 @if($total_questions != false)
-                                <img src="{{ asset('assets/dist/img/question.svg') }}" class="mr-[0.25rem] inline">{{ $total_questions }}
+                                <img loading="lazy" src="{{ asset('assets/dist/img/question.svg') }}" class="mr-[0.25rem] inline">{{ $total_questions }}
                                 @endif
                             </span>
                             <span class="ml-[1rem] inline-flex items-center">

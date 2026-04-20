@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\SocialLoginController;
 use App\Http\Controllers\Auth\SsoController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Teacher\TeacherController;
+use App\Http\Controllers\Student\StudentController;
+use App\Http\Controllers\PublicController;
 use App\Http\Controllers\SubscriptionController;
 use App\Models\Review;
 use App\Models\HomeSlide;
@@ -17,14 +19,39 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    $reviews = Review::orderBy('id', 'desc')->get();
-    $slides = HomeSlide::orderBy('id', 'desc')->get();
+    // Cache 1h. Eloquent collections/models aren't allow-listed in cache.serializable_classes,
+    // so serialize as arrays in the store and rehydrate as a Collection of stdClass (allowed).
+    $reviewsArr = \Illuminate\Support\Facades\Cache::remember(
+        'home.reviews_arr', now()->addHour(),
+        fn () => Review::orderBy('id', 'desc')->get()->toArray()
+    );
+    $slidesArr = \Illuminate\Support\Facades\Cache::remember(
+        'home.slides_arr', now()->addHour(),
+        fn () => HomeSlide::orderBy('id', 'desc')->get()->toArray()
+    );
+    $reviews = collect($reviewsArr)->map(fn ($r) => (object) $r);
+    $slides = collect($slidesArr)->map(fn ($s) => (object) $s);
     return view('home', compact('reviews', 'slides'));
-})->name('/');
+})->name('home');
 
 Route::get('get-started', function () {
     return view('get-started');
 })->name('get-started');
+
+/*
+|--------------------------------------------------------------------------
+| Public Content Pages (Phase 1)
+|--------------------------------------------------------------------------
+*/
+Route::get('blogs', [PublicController::class, 'blogs'])->name('public.blogs');
+Route::get('folder-blogs/{folder_id}', [PublicController::class, 'folderBlogs'])->name('public.folder-blogs');
+Route::get('blog/{blog_id}', [PublicController::class, 'blog'])->name('public.blog');
+Route::get('reviews', [PublicController::class, 'reviews'])->name('public.reviews');
+Route::post('reviews', [PublicController::class, 'storeReview'])->name('public.reviews.store');
+Route::get('about-us', [PublicController::class, 'aboutUs'])->name('public.about');
+Route::get('contact-us', [PublicController::class, 'contactUs'])->name('public.contact');
+Route::post('contact-us-mail', [PublicController::class, 'contactUsMail'])->name('public.contact.mail');
+Route::get('privacy-policy', [PublicController::class, 'privacyPolicy'])->name('public.privacy');
 
 /*
 |--------------------------------------------------------------------------
@@ -291,8 +318,61 @@ Route::middleware(['auth:web', 'teacher'])->group(function () {
     Route::get('get-class-assignments', [TeacherController::class, 'getClassAssignments']);
     Route::get('export-grade-book/{class_id}', [TeacherController::class, 'exportGradeBook']);
 
+    // Profile
+    Route::post('edit-profile', [TeacherController::class, 'editProfile']);
+    Route::post('edit-grades-subjects', [TeacherController::class, 'editGradesSubjects']);
+    Route::post('change-school', [TeacherController::class, 'changeSchool']);
+
+    // Subscription / payment (PayPal + Square)
+    Route::get('teacher/payment/{plan_id}', [SubscriptionController::class, 'payment']);
+    Route::get('cancel', [SubscriptionController::class, 'cancel'])->name('payment.cancel');
+    Route::get('payment/success', [SubscriptionController::class, 'success'])->name('payment.success');
+    Route::get('teacher/square_payment/{plan_id}', [SubscriptionController::class, 'squarePayment']);
+
     // Slug-based teacher routes (MUST be last in this group)
     Route::get('teacher/{slug}', [TeacherController::class, 'index']);
+});
+
+/*
+|--------------------------------------------------------------------------
+| Student Routes (auth + student middleware)
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('student')->middleware(['auth:web', 'student'])->group(function () {
+    Route::get('dashboard', [StudentController::class, 'dashboard'])->name('student.dashboard');
+    Route::get('profile', [StudentController::class, 'profile'])->name('student.profile');
+    Route::post('edit-profile', [StudentController::class, 'editProfile']);
+
+    Route::get('my-classes', [StudentController::class, 'myClasses'])->name('student.my-classes');
+    Route::get('find-class', fn () => view('student.find-class'))->name('student.find-class');
+    Route::get('find-class-ajax', [StudentController::class, 'findClass']);
+    Route::post('join-class-ajax', [StudentController::class, 'joinClass']);
+    Route::post('leave-class', [StudentController::class, 'leaveClass']);
+
+    Route::get('tutorials', function () {
+        $videos = \Illuminate\Support\Facades\Cache::remember('student.tutorials', now()->addMinutes(30), fn() => \App\Models\TutorialVideo::get()->toArray());
+        return view('student.tutorials', compact('videos'));
+    })->name('student.tutorials');
+
+    // CORE: assignment (video + questions)
+    Route::get('assignment/{video_id}/{assignment_id}', [StudentController::class, 'showAssignment'])->name('student.assignment');
+    Route::post('save-assignment-answer', [StudentController::class, 'saveAssignmentAnswer']);
+    Route::post('update-assignment-part', [StudentController::class, 'updateAssignmentPart']);
+    Route::post('video-stats', [StudentController::class, 'videoStats']);
+
+    // Results
+    Route::get('results/{assignment_id}', [StudentController::class, 'results'])->name('student.results');
+
+    // Quiz code
+    Route::match(['get', 'post'], 'quiz-code', [StudentController::class, 'quiz'])->name('student.quiz');
+
+    // Live
+    Route::get('live/{class_id}', fn ($class_id) => view('student.live', ['class_id' => $class_id]))->name('student.live');
+    Route::get('live-current', [StudentController::class, 'liveCurrent']);
+
+    // Fallback slug
+    Route::get('{slug}', [StudentController::class, 'index']);
 });
 
 /*

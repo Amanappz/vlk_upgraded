@@ -11,7 +11,7 @@
                 <div class="ml-auto flex items-center w-full">
                     <input type="text" class="flex-1 bg-[#F1F9FF] border border-[#22C284] h-[50px] rounded-l-[.85rem] px-[12px] placeholder:text-[#bfbfbf] placeholder:font-['Nanum_Gothic',sans-serif] placeholder:font-[500] focus:outline-none focus:border-[#22C284]" placeholder="Search..." id="search">
                     <button type="button" class="bg-[#22C284] h-[50px] w-[50px] min-w-[50px] p-0 text-center rounded-r-[.85rem] flex items-center justify-center border border-[#22C284]" id="search-btn">
-                        <img src="{{ asset('assets/dist/img/search.svg') }}" class="w-[22px] h-auto">
+                        <img loading="lazy" src="{{ asset('assets/dist/img/search.svg') }}" class="w-[22px] h-auto">
                     </button>
                 </div>
             </div>
@@ -33,9 +33,9 @@
                 <div class="w-full sm:w-6/12 md:w-4/12 mt-[3rem] px-[15px] sub_div">
                     <div>
                         <div class="w-full h-[250px] relative bg-[#F1F9FF] overflow-hidden">
-                            <img src="{{ $video_detail->snippet->thumbnails->medium->url }}" alt="{{ $video_detail->snippet->title }}" class="w-full h-full object-contain">
+                            <img loading="lazy" src="{{ $video_detail->snippet->thumbnails->medium->url }}" alt="{{ $video_detail->snippet->title }}" class="w-full h-full object-contain">
                             <a href="{{ url('video') }}/{{ $video_detail->id }}/show-other-content/{{ $content_id }}" class="absolute w-full h-full top-0 left-0 flex items-center justify-center">
-                                <img src="{{ asset('assets/dist/img/Buttons-Play.svg') }}" class="w-[65px] h-auto">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-Play.svg') }}" class="w-[65px] h-auto">
                             </a>
                         </div>
                         <h4 class="text-[#262626] text-[18px] font-['Nanum_Gothic',sans-serif] font-[800] mt-[12px] mb-[6px]">{{ \Illuminate\Support\Str::limit($video_detail->snippet->title, 30, ' ...') }}</h4>
@@ -50,7 +50,7 @@
                                 $total_questions = countOtherVideoQuestions($video_detail->id, $other_contents[$key]['id'])
                                 @endphp
                                 @if($total_questions != false)
-                                <img src="{{ asset('assets/dist/img/question.svg') }}" class="mr-[0.25rem] inline">{{ $total_questions }}
+                                <img loading="lazy" src="{{ asset('assets/dist/img/question.svg') }}" class="mr-[0.25rem] inline">{{ $total_questions }}
                                 @endif
                             </span>
                             <span class="ml-[1rem] inline-flex items-center">

@@ -35,10 +35,10 @@
                     <div class="flex flex-wrap items-center py-[0.75rem] px-[0.5rem] bg-[#262626]">
                         <div class="w-[50px]">
                             <button class="text-white p-[0.25rem]" id="play">
-                                <img src="{{ asset('assets/dist/img/Buttons-vid-Play.svg') }}" class="w-[30px]">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-vid-Play.svg') }}" class="w-[30px]">
                             </button>
                             <button class="text-white p-[0.25rem]" id="pause" style="display:none;">
-                                <img src="{{ asset('assets/dist/img/Buttons-Pause.svg') }}" class="w-[30px]">
+                                <img loading="lazy" src="{{ asset('assets/dist/img/Buttons-Pause.svg') }}" class="w-[30px]">
                             </button>
                         </div>
                         <div class="flex-1 px-[0.5rem]">

@@ -157,7 +157,7 @@ table.dataTable tbody td {
               <div class="input-images"></div>
               @if(isset($logo_setting->image))
               <div id="image-div" class="mt-4 d-flex" style="flex-wrap: wrap;">
-                <div class='position-relative mb-4'><img src="{{ asset('assets/dist/img') }}/{{$logo_setting->image}}" class='mr-3"'></div>
+                <div class='position-relative mb-4'><img loading="lazy" src="{{ asset('assets/dist/img') }}/{{$logo_setting->image}}" class='mr-3"'></div>
               </div>
               @endif
             </div>
